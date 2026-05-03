@@ -26,8 +26,10 @@ BOT_URL = "http://localhost:8080"
 # Choose your LLM provider: "openai", "anthropic", "gemini", "deepseek", "groq", "ollama", "openrouter"
 LLM_PROVIDER = "gemini"
 
+import os
+
 # Your API key (paste your key here)
-LLM_API_KEY = "AIzaSyBr_4KXIIRInEbVleYhg81iFv6zD-CHNxE"  # <-- Or paste your API key here
+LLM_API_KEY = os.environ.get("GEMINI_API_KEY", "")  # <-- Or paste your API key here
 
 # Model to use (leave empty for default, or specify like "gpt-4o", "claude-3-5-sonnet-20241022", etc.)
 LLM_MODEL = "gemini-2.5-flash"  # <-- Optional: specify model or leave empty for default
