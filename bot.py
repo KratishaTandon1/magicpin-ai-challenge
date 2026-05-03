@@ -24,6 +24,13 @@ contexts: dict[tuple[str, str], dict] = {}    # (scope, context_id) -> {version,
 conversations: dict[str, list] = {}           # conversation_id -> [turns]
 merchant_msg_history: dict[str, list] = {}    # merchant_id -> [msg_text] for auto-reply detection
 
+@app.get("/")
+async def root():
+    return {
+        "message": "Vera AI Bot is running successfully!",
+        "endpoints": ["/v1/healthz", "/v1/metadata", "/v1/context", "/v1/tick", "/v1/reply"]
+    }
+
 @app.get("/v1/healthz")
 async def healthz():
     counts = {"category": 0, "merchant": 0, "customer": 0, "trigger": 0}
